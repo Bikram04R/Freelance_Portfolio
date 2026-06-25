@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Syne", sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-serif-italic: "Cormorant Garamond", serif;
+  --font-signature: "Pinyon Script", cursive;
+  --font-body: "Outfit", sans-serif;
+
+  --color-bg-theme: var(--color-bg-theme);
+  --color-text-theme: var(--color-text-theme);
+  --color-text-muted: var(--color-text-muted);
+  --color-card-bg: var(--color-card-bg);
+  --color-card-border: var(--color-card-border);
+  --color-navbar-bg: var(--color-navbar-bg);
+  --color-navbar-border: var(--color-navbar-border);
+  --color-input-bg: var(--color-input-bg);
+  --color-cursor-border: var(--color-cursor-border);
+  --color-cursor-bg: var(--color-cursor-bg);
+
+  --color-gold: #d4af37;
+  --color-gold-hover: #b89328;
+  --color-cyan-glow: #00f2fe;
+}
+
+:root {
+  --color-bg-theme: #08090f;
+  --color-text-theme: #ffffff;
+  --color-text-muted: #a1a1aa; /* zinc-400 */
+  --color-card-bg: rgba(255, 255, 255, 0.02);
+  --color-card-border: rgba(255, 255, 255, 0.05);
+  --color-navbar-bg: rgba(8, 9, 15, 0.7);
+  --color-navbar-border: rgba(255, 255, 255, 0.05);
+  --color-input-bg: rgba(10, 10, 10, 0.5);
+  --color-svg-fill: #0c0c0c;
+  --color-svg-stroke: #ffffff;
+  --color-svg-fill-subtle: #141414;
+  --color-cursor-border: rgba(255, 255, 255, 0.2);
+  --color-cursor-bg: rgba(255, 255, 255, 0.05);
+}
+
+html.light {
+  --color-bg-theme: #f5f6f9;
+  --color-text-theme: #0a0b10;
+  --color-text-muted: #52525b; /* zinc-600 */
+  --color-card-bg: rgba(255, 255, 255, 0.65);
+  --color-card-border: rgba(0, 0, 0, 0.06);
+  --color-navbar-bg: rgba(245, 246, 249, 0.75);
+  --color-navbar-border: rgba(0, 0, 0, 0.06);
+  --color-input-bg: rgba(255, 255, 255, 0.85);
+  --color-svg-fill: #f3f4f6;
+  --color-svg-stroke: #0a0b10;
+  --color-svg-fill-subtle: #e5e7eb;
+  --color-cursor-border: rgba(0, 0, 0, 0.15);
+  --color-cursor-bg: rgba(0, 0, 0, 0.03);
+}
+
+/* Custom base styles */
+@layer base {
+  html {
+    scroll-behavior: auto;
+    background-color: var(--color-bg-theme);
+    color: var(--color-text-theme);
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-body);
+    background-color: var(--color-bg-theme);
+    color: var(--color-text-theme);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Transition theme properties smoothly on standard elements */
+  body, section, div, header, input, textarea, select, button, a, h1, h2, h3, h4, span, p, svg, path, circle, rect {
+    transition-property: background-color, border-color, color, text-shadow, fill, stroke;
+    transition-duration: 600ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+
+  /* Custom high-end scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.2);
+    border-radius: 3px;
+    transition: background 0.3s ease;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.6);
+  }
+
+  /* Hide default cursor on desktop for custom cursor */
+  @media (pointer: fine) {
+    body, a, button, select, input, textarea, [role="button"] {
+      cursor: none !important;
+    }
+  }
+
+  /* Restore default pointer hand cursor for elements with .show-pointer */
+  .show-pointer, .show-pointer * {
+    cursor: pointer !important;
+  }
+
+  /* Selection highlight */
+  ::selection {
+    background: rgba(0, 242, 254, 0.2);
+    color: #ffffff;
+  }
+}
+
+/* Custom premium design system classes */
+@layer utilities {
+  .noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: 9999;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  .text-outline {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.15);
+    color: transparent;
+    transition: -webkit-text-stroke 0.3s ease;
+  }
+
+  .text-outline:hover {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
+  }
+
+  .glass-panel {
+    background: rgba(10, 10, 10, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-card {
+    background: var(--color-card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--color-card-border);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* Light mode image inversion filter for Recognito background columns */
+html.light .columns-bg-container {
+  filter: invert(0.9) hue-rotate(200deg) brightness(1.1) opacity(0.85);
+}
+
+
+/* Lenis smooth scroll styling */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
